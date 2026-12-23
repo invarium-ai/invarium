@@ -356,6 +356,28 @@ def test_assertion_record_has_category_on_failure():
     assert record.category == "missing_required_tool"
 
 
+def test_did_not_use_tool_reports_forbidden_tool_used():
+    import pytest
+
+    from invarium.assertions import BehaviorAssertionError, FAILURE_CATEGORIES
+
+    result = AgentResult(
+        input="Summarize the note",
+        final_output="Done",
+        tool_calls=[ToolCall(name="summarize_notes")],
+        steps=1,
+    )
+    with pytest.raises(BehaviorAssertionError, match="to be avoided, but it was called") as exc:
+        expect(result).did_not_use_tool("summarize_notes")
+
+    assert exc.value.record.category == "forbidden_tool_used"
+    assert exc.value.record.category in FAILURE_CATEGORIES
+
+    check = expect(result).did_not_use_tool("archive_notes")
+    assert check.verify() is result
+    assert check.records[0].category is None
+
+
 def test_assertion_record_has_no_category_on_pass():
     result = AgentResult(
         input="q", final_output="done",
