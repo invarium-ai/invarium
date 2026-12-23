@@ -159,6 +159,7 @@ Every failed assertion is tagged so you know exactly what broke:
 | Category | Triggered by |
 |---|---|
 | `missing_required_tool` | `used_tool`, `used_any_tool`, `used_tool_times`, … |
+| `forbidden_tool_used` | `did_not_use_tool` |
 | `wrong_tool_order` | `used_tools_in_order` |
 | `step_budget_exceeded` | `steps_less_than` |
 | `cost_exceeded` | `cost_less_than` |
