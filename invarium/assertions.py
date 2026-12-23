@@ -9,6 +9,7 @@ from .result import AgentResult
 
 FAILURE_CATEGORIES = {
     "missing_required_tool",
+    "forbidden_tool_used",
     "wrong_tool_order",
     "wrong_tool_args",
     "step_budget_exceeded",
@@ -116,7 +117,7 @@ class Expectation:
             tool_name not in names,
             f"Tool `{tool_name}` was not used.",
             f"Expected tool `{tool_name}` to be avoided, but it was called.",
-            category="missing_required_tool",
+            category="forbidden_tool_used",
         )
 
     def used_tools_in_order(self, tool_names: Iterable[str]) -> "Expectation":
